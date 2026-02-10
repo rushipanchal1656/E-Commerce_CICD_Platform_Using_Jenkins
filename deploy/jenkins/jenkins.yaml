@@ -1,0 +1,27 @@
+jenkins:
+  systemMessage: "E-Commerce Platform CI/CD Pipeline"
+  numExecutors: 2
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: SYSTEM
+              id: "dockerhub-cred"
+              username: "${DOCKERHUB_USERNAME}"
+              password: "${DOCKERHUB_PASSWORD}"
+          - string:
+              scope: SYSTEM
+              id: "slack-token"
+              secret: "${SLACK_TOKEN}"
+
+tool:
+  jdk:
+    installations:
+      - name: "JDK11"
+        home: "/usr/lib/jvm/java-11-openjdk"
+  maven:
+    installations:
+      - name: "M3"
+        home: "/usr/share/maven"
